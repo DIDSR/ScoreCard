@@ -542,7 +542,7 @@ class ImageProcessor (object):
         #     will likely have the same / similar row index.
         row_mode, row_mode_counts = scipy.stats.mode(row_idx)
         #     Do not remove the top edge if the # pixels with the mode
-        #     value is too low. Arbitarily set the threshold of 20 pixels.
+        #     value is too low. Arbitrarily set the threshold of 20 pixels.
         if row_mode_counts < self._MLO_row_mode_count_threshold: return skeleton
         #     For those that have enough pixels with the mode value,
         #     remove the top edge pixels by setting them to 0.
@@ -627,7 +627,7 @@ class ImageProcessor (object):
 
         # 9. Remove any small holes that are less than X% of the total area of the breast.
         #    In 2D morphology, connectivity = 1 refers to the direct 4-neighborhood,
-        #                                     2 includes diagnoal pixels 8-neighborhood
+        #                                     2 includes diagonal pixels 8-neighborhood
         #    `min_size` here is the smallest allowable size. If set to be 0, nothing will be
         #    removed. Problem was seen in some images that the min_size of 50 is too large
         #    that it removes the entire skeleton. Also note that this function only works
@@ -739,7 +739,7 @@ class ImageProcessor (object):
         if self._angles_along_edge is None:
             raise ValueError("No angles found. Please run `walk_along_edge()` first.")
 
-        ## 1. Plot the original image with the edge pixels overlayed.
+        ## 1. Plot the original image with the edge pixels overlaid.
         self._plot_2Darray (self._image, "Image with edge pixels",
                             self._output_plot_path + self.short_filename + "_image_with_edge_pixels.png",
                             edge_pixels=self._pixels_along_edge)
@@ -828,7 +828,7 @@ class ImageProcessor (object):
             return angle, new_pixel
 
         # If multiple edge pixels are found, return the one with the smallest angle.
-        # Here, angle is measured with respect to the horizonal axis. Negative angle
+        # Here, angle is measured with respect to the horizontal axis. Negative angle
         # is clockwise (3rd and 4th quadrants), positive angle is counterclockwise.
         # By "smallest", we mean the angle in the 3rd and 4th quadrants because of
         # the curvature of the breast in MLO and CC where edges only goes down. But
