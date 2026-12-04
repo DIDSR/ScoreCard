@@ -222,7 +222,7 @@ offsets5x5_dict = {'middle': middle_5x5offsets,
 ##################################
 ## Define functions
 ##################################
-def get_offsets (grid_size, image_shape, coordiante):
+def get_offsets (grid_size, image_shape, coordinate):
 
     ''' Get offsets of a coordinate for a given grid size and image shape.
 
@@ -232,7 +232,7 @@ def get_offsets (grid_size, image_shape, coordiante):
             Size of the grid (3 or 5).
         image_shape : tuple
             Shape of the image (height, width).
-        coordiante : list
+        coordinate : list
             Coordinate [x, y] for which to get the offsets.                        
 
         outputs
@@ -254,43 +254,43 @@ def get_offsets (grid_size, image_shape, coordiante):
 
     ## Get the coordinate offsets based on the coordinate position
     #  Corners:
-    if coordiante[0] == 0 and coordiante[1] == 0:
+    if coordinate[0] == 0 and coordinate[1] == 0:
         return offsets_dict['corner_top_left']
-    if coordiante[0] == 0 and coordiante[1] == last_col_idx:
+    if coordinate[0] == 0 and coordinate[1] == last_col_idx:
         return offsets_dict['corner_top_right']
-    if coordiante[0] == last_row_idx and coordiante[1] == 0:
+    if coordinate[0] == last_row_idx and coordinate[1] == 0:
         return offsets_dict['corner_bottom_left']
-    if coordiante[0] == last_row_idx and coordiante[1] == last_col_idx:
+    if coordinate[0] == last_row_idx and coordinate[1] == last_col_idx:
         return offsets_dict['corner_bottom_right']
     #  If 5x5, the three pixel around corners:
     if grid_size == 5:
-        if coordiante[0] == 1 and coordiante[1] == 0: # Top left corner, one pixel below
+        if coordinate[0] == 1 and coordinate[1] == 0: # Top left corner, one pixel below
             return offsets_dict['corner_top_left_below']
-        if coordiante[0] == 0 and coordiante[1] == last_col_idx-1: # Top right corner, one pixel to the left
+        if coordinate[0] == 0 and coordinate[1] == last_col_idx-1: # Top right corner, one pixel to the left
             return offsets_dict['corner_top_right_left']
-        if coordiante[0] == last_row_idx-1 and coordiante[1] == 0: # Bottom left corner, one pixel above
+        if coordinate[0] == last_row_idx-1 and coordinate[1] == 0: # Bottom left corner, one pixel above
             return offsets_dict['corner_bottom_left_above']
-        if coordiante[0] == last_row_idx-1 and coordiante[1] == last_col_idx-1: # Bottom right corner, one pixel to the left
+        if coordinate[0] == last_row_idx-1 and coordinate[1] == last_col_idx-1: # Bottom right corner, one pixel to the left
             return offsets_dict['corner_bottom_right_left']
 
     #  Borders:
-    if coordiante[0] == 0: # Top border
+    if coordinate[0] == 0: # Top border
         return offsets_dict['top_middle']
-    elif coordiante[0] == last_row_idx: # Bottom border
+    elif coordinate[0] == last_row_idx: # Bottom border
         return offsets_dict['bottom_middle']
-    elif coordiante[1] == 0: # Left border
+    elif coordinate[1] == 0: # Left border
         return offsets_dict['left_middle']
-    elif coordiante[1] == last_col_idx: # Right border
+    elif coordinate[1] == last_col_idx: # Right border
         return offsets_dict['right_middle']
     #  If 5x5, one pixel off the borders:
     if grid_size == 5:
-        if coordiante[0] == 1: # One pixel below top border
+        if coordinate[0] == 1: # One pixel below top border
             return offsets_dict['top_middle_below']
-        elif coordiante[0] == last_row_idx - 1: # One pixel above bottom border
+        elif coordinate[0] == last_row_idx - 1: # One pixel above bottom border
             return offsets_dict['bottom_middle_above']
-        elif coordiante[1] == 1: # One pixel to the right of left border
+        elif coordinate[1] == 1: # One pixel to the right of left border
             return offsets_dict['left_middle_right']
-        elif coordiante[1] == last_col_idx - 1: # One pixel to the left of right border
+        elif coordinate[1] == last_col_idx - 1: # One pixel to the left of right border
             return offsets_dict['right_middle_left']
 
     # Middle of the image
